@@ -1,0 +1,56 @@
+name: Update profile sections
+
+on:
+  schedule:
+    - cron: "17 3 * * *"   # daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-profile
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the font subsetter
+        run: python3 -m pip install -r requirements.txt
+
+      - name: Rebuild animated sections from live GitHub data
+        env:
+          # Optional: a classic PAT (scopes: repo, read:user) saved as the repo secret STATS_TOKEN
+          # lets the dashboard count private repositories (as numbers only).
+          # Without it the built-in token only sees public data, so set PROFILE_PUBLIC_ONLY below
+          # or the numbers will drop.
+          STATS_TOKEN: ${{ secrets.STATS_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PROFILE_USER: ${{ github.repository_owner }}
+          PROFILE_PUBLIC_ONLY: ${{ secrets.STATS_TOKEN == '' && '1' || '' }}
+        run: |
+          python3 scripts/build_profile.py
+          python3 scripts/render_skyline.py
+
+      - name: Check the output
+        run: python3 -m unittest discover -s tests
+
+      - name: Commit changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "chore: refresh profile sections"
+            git push
+          fi
