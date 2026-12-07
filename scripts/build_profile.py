@@ -332,7 +332,7 @@ def neural_mesh(doc: Doc, rng: random.Random, region: tuple[float, float, float,
 
 
 def build_hero(data: dict) -> str:
-    w, h = 1000, 580
+    w, h = 1000, 430  # wide banner, not a square
     p = "hr"
     cycle = 20.0
 
@@ -359,9 +359,9 @@ def build_hero(data: dict) -> str:
     )
     back = [f'<rect width="{w}" height="{h}" fill="url(#{p}-bg)"/>', dot_grid(doc, 24, .05),
             f'<ellipse cx="170" cy="20" rx="430" ry="250" fill="url(#{p}-violet)"/>',
-            f'<ellipse cx="760" cy="230" rx="380" ry="340" fill="url(#{p}-teal)" class="{p}-breathe"/>',
-            f'<ellipse cx="990" cy="590" rx="320" ry="240" fill="url(#{p}-amber)"/>',
-            neural_mesh(doc, rng, (440, 14, 994, 566), 48, avoid=(0, 70, 560, 560), signals=22)]
+            f'<ellipse cx="760" cy="230" rx="380" ry="300" fill="url(#{p}-teal)" class="{p}-breathe"/>',
+            f'<ellipse cx="990" cy="440" rx="320" ry="200" fill="url(#{p}-amber)"/>',
+            neural_mesh(doc, rng, (440, 14, 994, h - 14), 40, avoid=(0, 50, 560, h), signals=18)]
     doc.css.append(f"@keyframes {p}-br{{0%,100%{{opacity:.8}}50%{{opacity:1}}}}.{p}-breathe{{animation:{p}-br 8s ease-in-out infinite}}")
 
     # --- the portrait -------------------------------------------------------------------------------
@@ -471,7 +471,7 @@ def build_hero(data: dict) -> str:
     # a little data dust drifting around the head while the photo holds
     dust = []
     for i in range(26):
-        x, y = rng.uniform(sx + 30, sx + sw - 10), rng.uniform(40, 420)
+        x, y = rng.uniform(sx + 30, sx + sw - 10), rng.uniform(30, h - 60)
         dust.append(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{rng.choice((1.1, 1.5, 2))}" fill="{ICE}" class="{p}-dust" '
                     f'style="animation-delay:{rng.uniform(0, 9):.1f}s"/>')
     doc.css.append(f"@keyframes {p}-dust{{0%{{transform:translateY(0);opacity:0}}20%{{opacity:.8}}100%{{transform:translateY(-70px);opacity:0}}}}"
@@ -487,26 +487,26 @@ def build_hero(data: dict) -> str:
                     f'<linearGradient id="{p}-foot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{BLACK}" stop-opacity="0"/>'
                     f'<stop offset="1" stop-color="{BLACK}" stop-opacity=".85"/></linearGradient>')
     shade = (f'<rect width="660" height="{h}" fill="url(#{p}-left)"/>'
-             f'<rect y="{h - 90}" width="{w}" height="90" fill="url(#{p}-foot)"/>')
+             f'<rect y="{h - 70}" width="{w}" height="70" fill="url(#{p}-foot)"/>')
 
     # --- text ----------------------------------------------------------------------------------------
     x0 = 56
     text = []
     pill = f"{version}  ·  LATEST BUILD"
     pw = measure(pill, "mb", 9.5, 1.6) + 34
-    text.append(f'<g class="{p}-in" style="animation-delay:.05s"><rect x="{x0}" y="46" width="{pw:.0f}" height="24" rx="12" fill="{TEAL}" '
-                f'fill-opacity=".08" stroke="{TEAL}" stroke-opacity=".45"/><circle cx="{x0 + 14}" cy="58" r="3.6" fill="{TEAL}" class="{p}-live"/>'
-                + doc.text(x0 + 25, 61.5, pill, "mb", 9.5, TEAL, ls=1.6) + "</g>")
+    text.append(f'<g class="{p}-in" style="animation-delay:.05s"><rect x="{x0}" y="30" width="{pw:.0f}" height="24" rx="12" fill="{TEAL}" '
+                f'fill-opacity=".08" stroke="{TEAL}" stroke-opacity=".45"/><circle cx="{x0 + 14}" cy="42" r="3.6" fill="{TEAL}" class="{p}-live"/>'
+                + doc.text(x0 + 25, 45.5, pill, "mb", 9.5, TEAL, ls=1.6) + "</g>")
     doc.css.append(f"@keyframes {p}-live{{0%,100%{{opacity:1}}50%{{opacity:.3}}}}.{p}-live{{animation:{p}-live 1.8s ease-in-out infinite}}")
     first, last = NAME.split(" ", 1)
-    size = 76
+    size = 66
     while measure(max(first, last, key=len), "hb", size) > 470:
         size -= 2
     doc.defs.append(f'<linearGradient id="{p}-n1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/>'
                     f'<stop offset="1" stop-color="#cfe6ff"/></linearGradient>'
                     f'<linearGradient id="{p}-n2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="{TEAL}"/>'
                     f'<stop offset=".55" stop-color="#8fb5ff"/><stop offset="1" stop-color="{VIOLET}"/></linearGradient>')
-    for i, (word, base) in enumerate(((first, 160), (last, 236))):
+    for i, (word, base) in enumerate(((first, 114), (last, 178))):
         doc.defs.append(f'<clipPath id="{p}-nc{i}"><rect x="{x0 - 10}" y="{base - size * .86:.0f}" width="560" height="{size * 1.02:.0f}"/></clipPath>')
         t = doc.text(x0 - 3, base, word, "hb", size, f"url(#{p}-n{i + 1})", ls=-1.2)
         text.append(f'<g clip-path="url(#{p}-nc{i})"><g class="{p}-rise" style="animation-delay:{0.15 + i * 0.16:.2f}s">{t}</g></g>')
@@ -514,10 +514,10 @@ def build_hero(data: dict) -> str:
                    f".{p}-rise{{transform-box:fill-box;animation:{p}-rise 1.1s cubic-bezier(.2,.75,.15,1) both}}"
                    f"@keyframes {p}-in{{from{{opacity:0;transform:translateY(8px)}}}}.{p}-in{{animation:{p}-in .9s ease-out both}}")
     role_w = measure(ROLE, "d", 31)
-    late = [doc.text(x0, 290, ROLE, "d", 31, IVORY),
-            doc.text(x0 + role_w + 14, 289, PLACE.upper(), "mb", 10, MUTED, ls=2.2)]
+    late = [doc.text(x0, 222, ROLE, "d", 31, IVORY),
+            doc.text(x0 + role_w + 14, 221, PLACE.upper(), "mb", 10, MUTED, ls=2.2)]
     # typing line, one phrase at a time (per-letter reveal on a fixed monospace grid)
-    ty, tsize = 336, 15.5
+    ty, tsize = 264, 15.5
     cw = measure("M", "m", tsize)
     box_w = measure("> " + max(PHRASES, key=len), "m", tsize) + 40
     late.append(f'<rect x="{x0 - 12}" y="{ty - 24}" width="{box_w:.0f}" height="36" rx="10" fill="{BLACK}" fill-opacity=".55" stroke="{BORDER_HI}" stroke-opacity=".8"/>')
@@ -547,24 +547,24 @@ def build_hero(data: dict) -> str:
         f".{p}-cur{{opacity:0;animation-duration:{total}s;animation-iteration-count:infinite;animation-timing-function:linear}}"
         f"@media (prefers-reduced-motion:reduce){{.{p}-tp0 tspan{{opacity:1!important}}}}")
     for i, line in enumerate(wrap(VALUE, "s", 15.5, 470, 2)):
-        late.append(doc.text(x0, 384 + i * 22, line, "s", 15.5, "#b9c3dc"))
-    chip_svg, _ = chips(doc, x0, 428, CHIPS, TEAL, 12, 26, 8, 560, cls=f"{p}-in")
+        late.append(doc.text(x0, 306 + i * 21, line, "s", 15.5, "#b9c3dc"))
+    chip_svg, _ = chips(doc, x0, 344, CHIPS, TEAL, 12, 26, 8, 560, cls=f"{p}-in")
     late.append(chip_svg)
     stats = [(f"{data['commits']:,}", "commits"), (str(data["repos_total"]), "repos"), (str(data["pull_requests"]), "PRs"),
              (data["created"][:4], "on GitHub since")]
     sxp = x0
     for i, (num, label) in enumerate(stats):
         if label == "on GitHub since":
-            item = doc.text(sxp, 500, label, "s", 12.5, MUTED) + doc.text(sxp + measure(label, "s", 12.5) + 6, 500, num, "sb", 12.5, IVORY)
+            item = doc.text(sxp, 398, label, "s", 12.5, MUTED) + doc.text(sxp + measure(label, "s", 12.5) + 6, 398, num, "sb", 12.5, IVORY)
             sxp += measure(label, "s", 12.5) + 6 + measure(num, "sb", 12.5)
         else:
-            item = doc.text(sxp, 500, num, "sb", 12.5, IVORY) + doc.text(sxp + measure(num, "sb", 12.5) + 5, 500, label, "s", 12.5, MUTED)
+            item = doc.text(sxp, 398, num, "sb", 12.5, IVORY) + doc.text(sxp + measure(num, "sb", 12.5) + 5, 398, label, "s", 12.5, MUTED)
             sxp += measure(num, "sb", 12.5) + 5 + measure(label, "s", 12.5)
         late.append(item)
         if i < len(stats) - 1:
-            late.append(f'<circle cx="{sxp + 11:.1f}" cy="496" r="1.8" fill="{DIM}"/>')
+            late.append(f'<circle cx="{sxp + 11:.1f}" cy="394" r="1.8" fill="{DIM}"/>')
             sxp += 22
-    late.append(doc.text(x0, 536, f"{DEGREE.upper()} · {SCHOOL.upper()} · TAUGHT PYTHON TO 100+ STUDENTS", "mb", 9, DIM, ls=1.6))
+    late.append(doc.text(x0, 418, f"{DEGREE.upper()} · {SCHOOL.upper()} · TAUGHT PYTHON TO 100+ STUDENTS", "mb", 9, DIM, ls=1.6))
     text.append(f'<g class="{p}-in" style="animation-delay:.6s">{"".join(late)}</g>')
 
     doc.body += back + [portrait, shade, vignette(doc, .55)] + text + [grain(doc, .06)]
