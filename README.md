@@ -2,8 +2,6 @@
 
 <img src="assets/hero.svg" width="100%" alt="Hi, I'm Prabhanshu Aggarwal, Senior AI Developer in Toronto, Canada. My portrait assembles from a swirl of glowing particles, then a scan line sweeps over the glowing neon particle portrait in mirrored aviator sunglasses, and a glint crosses the lenses. Behind me a faint neural network pulses with activations. A terminal line types what I work on: building RAG that cites its sources; shipping LLM apps with Python and FastAPI; wiring agents to the right tools; streaming data with Kafka and PySpark; writing evals that catch the wrong source; running lakehouses on Databricks. Grounded LLM apps, real-time data pipelines, and the tests that keep both honest. Tags: LLMs, RAG, AI agents, evals, streaming data, lakehouse. Live GitHub numbers, and MSc Computer Science at Western University, where I taught Python to 100+ students.">
 
-<p align="center"><i>Senior AI Developer in Toronto. I build retrieval-augmented generation apps, Python APIs and streaming data pipelines, and my background in test automation means I always ask what happens when the model retrieves the wrong source, or an event arrives twice.</i></p>
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/title-answer-dark.svg">
   <img src="assets/title-answer-light.svg" width="100%" alt="01: Grounded answers. Ask a question, get an answer that cites its sources.">
@@ -51,11 +49,10 @@
 <img src="assets/shipped.svg" width="100%" alt="Four project cards with artwork drawn from what each project does. glyphroom: Your selfie, rewritten in characters, shown as my portrait made of text characters, with a live demo. OpenCV: It knows a face when it sees one, with a face-detection box locking onto my silhouette. Automated Dino Game: It plays the game so you don't have to, with a pixel dinosaur jumping cacti on autopilot. Data Structure and Algo: Trees, graphs and the order of things, with a binary search tree lighting up breadth-first and then read in order.">
 
 <p align="center">
-  <a href="https://github.com/prabhanshu-aggarwal/glyphroom"><b>glyphroom</b></a> (<a href="https://glyphroom.vercel.app">live demo</a>) &nbsp;·&nbsp;
-  <a href="https://github.com/prabhanshu-aggarwal/OpenCV"><b>OpenCV</b></a> &nbsp;·&nbsp;
-  <a href="https://github.com/prabhanshu-aggarwal/Automated_Dino_game"><b>Automated_Dino_game</b></a> &nbsp;·&nbsp;
-  <a href="https://github.com/prabhanshu-aggarwal/Data_Structure_and_Algo"><b>Data_Structure_and_Algo</b></a>
+<a href="https://glyphroom.vercel.app"><img src="assets/btn-glyphroom.svg" width="24.8%" alt="Open the glyphroom live demo"></a><a href="https://github.com/prabhanshu-aggarwal/OpenCV"><img src="assets/btn-opencv.svg" width="24.8%" alt="View the OpenCV repository on GitHub"></a><a href="https://github.com/prabhanshu-aggarwal/Automated_Dino_game"><img src="assets/btn-automated-dino-game.svg" width="24.8%" alt="View the Automated Dino Game repository on GitHub"></a><a href="https://github.com/prabhanshu-aggarwal/Data_Structure_and_Algo"><img src="assets/btn-data-structure-and-algo.svg" width="24.8%" alt="View the Data Structure and Algo repository on GitHub"></a>
 </p>
+
+<p align="center"><sub>glyphroom source code: <a href="https://github.com/prabhanshu-aggarwal/glyphroom">prabhanshu-aggarwal/glyphroom</a></sub></p>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/title-metrics-dark.svg">

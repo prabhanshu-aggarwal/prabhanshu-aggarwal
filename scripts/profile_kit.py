@@ -61,6 +61,13 @@ FACES = {  # class: (file, css family, weight, style, fallback stack)
 }
 
 
+MIN_FONT = 9.5  # smallest text on any image: README images are shown at ~0.8x on desktop, so 8px text turns to dust
+
+
+def legible(size: float) -> float:
+    return max(size, MIN_FONT)
+
+
 def esc(value) -> str:
     return escape(str(value), quote=True)
 
@@ -78,6 +85,7 @@ def _advances(face: str) -> tuple[dict[int, int], int]:
 def measure(text: str, face: str, size: float, ls: float = 0.0) -> float:
     """Advance width of a string in px (letter-spacing counted after every glyph)."""
     adv, upm = _advances(face)
+    size = legible(size)
     fallback = adv.get(ord("n"), upm // 2)
     return sum(adv.get(ord(c), fallback) for c in text) * size / upm + ls * len(text)
 
@@ -150,8 +158,10 @@ class Doc:
         self.defs: list[str] = []
 
     def text(self, x, y, s, face="s", size=14, fill=FG, anchor="start", ls=0.0, opacity=None,
-             cls="", style="", extra="") -> str:
+             cls="", style="", extra="", art=False) -> str:
+        """art=True is for text used as pixels (the glyph portrait), which must keep its exact size."""
         self.used[face].update(str(s))
+        size = size if art else legible(size)
         attrs = f'x="{x:.1f}" y="{y:.1f}" class="{face}{" " + cls if cls else ""}" font-size="{size}" fill="{fill}"'
         if anchor != "start":
             attrs += f' text-anchor="{anchor}"'

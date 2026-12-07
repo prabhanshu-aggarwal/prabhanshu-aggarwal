@@ -797,7 +797,7 @@ def art_glyph(doc: Doc, meta: dict, x: float, y: float, w: float, h: float) -> s
         line = "".join(" " if c == " " else ramp[int(c)] for c in row)
         out.append(f'<g class="{p}-gr" style="animation-delay:{r * 0.07:.2f}s">'
                    + doc.text(x, y + (r + 0.85) * lh, line, "m", round(size, 2), f"url(#{p}-gg)", ls=0,
-                              extra=' xml:space="preserve" style="white-space:pre"') + "</g>")
+                              extra=' xml:space="preserve" style="white-space:pre"', art=True) + "</g>")
     doc.css.append(f"@keyframes {p}-gr{{0%,100%{{opacity:1}}50%{{opacity:.35}}}}.{p}-gr{{animation:{p}-gr 3.2s ease-in-out infinite}}")
     return "".join(out)
 
@@ -1097,7 +1097,7 @@ def build_system() -> str:
               "is dropped at the dedupe step.")
     bg, over, border = cinema_background(doc, glow=(500, 40, BLUE), grain_opacity=.05)
     doc.body.append(dot_grid(doc, 24, .05))
-    nw, nh = 120, 78
+    nw, nh = 124, 78
 
     def node(x, y, name, cap1, cap2, ico, color):
         out = [f'<rect x="{x}" y="{y}" width="{nw}" height="{nh}" rx="12" fill="#0c1428" stroke="{color}" stroke-opacity=".55"/>',
@@ -1110,7 +1110,7 @@ def build_system() -> str:
             out.append(doc.text(x + 12, y + 69, cap2, "m", 9, MUTED))
         return "".join(out)
 
-    xs = [24 + i * 136 for i in range(7)]
+    xs = [20 + i * 136 for i in range(7)]
     y_on, y_off = 112, 318
     doc.body.append(doc.text(24, y_on - 22, "ONLINE · ANSWERING A QUESTION", "mb", 10, TEAL, ls=2.4))
     doc.body.append(doc.text(24, y_off - 22, "OFFLINE · KEEPING KNOWLEDGE FRESH", "mb", 10, AMBER, ls=2.4))
@@ -1270,7 +1270,7 @@ def build_shipped(data: dict) -> str:
               "The data-structures card lights up a binary search tree breadth-first.")
     bg, over, border = cinema_background(doc, glow=(500, 0, TEAL), grain_opacity=.05)
     _, _, meta = portrait_assets()
-    pw, ph, gap = 218, 360, 18
+    pw, ph, gap = 218, 360, 32  # columns centre on 12.5/37.5/62.5/87.5%, so the README buttons line up under the cards
     x0 = (w - 4 * pw - 3 * gap) / 2
     for i, (repo, title, tagline, art) in enumerate(FEATURED):
         info = by_name[repo]
@@ -1284,7 +1284,7 @@ def build_shipped(data: dict) -> str:
                  "dino": lambda: art_dino(doc, ax, ay, aw, ah), "tree": lambda: art_tree(doc, ax, ay, aw, ah)}[art]()
         card.append(f'<g clip-path="url(#{cid})">{piece}</g>')
         if repo in LIVE_DEMO:
-            card.append(f'<rect x="{x + 16}" y="{y + 16}" width="82" height="20" rx="10" fill="{BLACK}" fill-opacity=".7" stroke="{TEAL}"/>'
+            card.append(f'<rect x="{x + 16}" y="{y + 16}" width="{measure("LIVE DEMO", "mb", 9.5, 1.2) + 34:.0f}" height="20" rx="10" fill="{BLACK}" fill-opacity=".7" stroke="{TEAL}"/>'
                         f'<circle cx="{x + 28}" cy="{y + 26}" r="3.5" fill="{TEAL}" class="{p}-live"/>'
                         + doc.text(x + 36, y + 29.5, "LIVE DEMO", "mb", 8.5, TEAL, ls=1.2))
         size = fit_size(title, "h", pw - 30, 22)
@@ -1304,6 +1304,26 @@ def build_shipped(data: dict) -> str:
                    f"@keyframes {p}-live{{0%,100%{{opacity:1}}50%{{opacity:.3}}}}.{p}-live{{animation:{p}-live 1.6s ease-in-out infinite}}")
     doc.body.append(over)
     return doc.render(bg, border)
+
+
+def build_button(key: str, label: str, primary: bool) -> str:
+    """A 250x48 button image centred under one project card (wrapped in a link in the README)."""
+    w, h = 250, 48
+    p = f"bt{key[:6]}"
+    doc = Doc(p, w, h, label, f"Button: {label}")
+    color = TEAL if primary else BLUE
+    bw = measure(label, "sb", 13) + 62
+    x = (w - bw) / 2
+    fill = (f'<linearGradient id="{p}-f" x1="0" x2="1"><stop offset="0" stop-color="{TEAL}" stop-opacity=".30"/>'
+            f'<stop offset="1" stop-color="{VIOLET}" stop-opacity=".26"/></linearGradient>')
+    doc.defs.append(fill)
+    doc.body.append(f'<rect x="{x:.1f}" y="7" width="{bw:.1f}" height="34" rx="17" fill="{"url(#" + p + "-f)" if primary else "#0b1224"}" '
+                    f'stroke="{color}" stroke-opacity="{.9 if primary else .55}"/>')
+    doc.body.append(doc.text(x + 22, 29, label, "sb", 13, IVORY if primary else FG))
+    ax = x + bw - 30  # a drawn arrow: the fonts carry no arrow glyph
+    doc.body.append(f'<path d="M{ax + 1:.1f},29 L{ax + 11:.1f},19 M{ax + 3:.1f},19 H{ax + 11:.1f} V27" '
+                    f'fill="none" stroke="{color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>')
+    return doc.render(clip_radius=None)
 
 
 # ============================================================================
@@ -1521,6 +1541,9 @@ def main() -> None:
         "attention.svg": lambda: build_attention(data),
         "footer.svg": lambda: build_footer(data),
     }
+    for repo, _, _, _ in FEATURED:
+        label = "Live demo" if repo in LIVE_DEMO else "View on GitHub"
+        builders[f"btn-{repo.lower().replace('_', '-')}.svg"] = lambda repo=repo, label=label: build_button(repo, label, repo in LIVE_DEMO)
     for key in TITLES:
         builders[f"title-{key}-dark.svg"] = lambda key=key: build_title(key, True)
         builders[f"title-{key}-light.svg"] = lambda key=key: build_title(key, False)
