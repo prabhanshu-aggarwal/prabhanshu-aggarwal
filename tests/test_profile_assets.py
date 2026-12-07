@@ -79,10 +79,9 @@ class ProfileAssetsTest(unittest.TestCase):
         for name in ("hero.svg", "card.svg"):
             self.assertIn(f'>{d["commits"]:,}<', svg(name), name)
 
-    def test_hero_has_particles_photo_and_lens_glints(self):
+    def test_hero_has_neon_particles_and_lens_glints_but_no_colour_photo(self):
         hero = svg("hero.svg")
-        self.assertIn("data:image/jpeg;base64,", hero)
-        self.assertIn("data:image/png;base64,", hero)
+        self.assertNotIn("data:image/jpeg", hero, "the colour photo must not be embedded in the hero")
         self.assertGreater(hero.count('<circle cx="'), 1000, "the particle portrait is missing")
         meta = json.loads((ASSETS / "portrait.json").read_text())
         self.assertEqual(len(meta["lenses"]), 2)

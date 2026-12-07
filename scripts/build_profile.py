@@ -327,7 +327,7 @@ def neural_mesh(doc: Doc, rng: random.Random, region: tuple[float, float, float,
 
 
 # ============================================================================
-# Hero: particles assemble, a scan line resolves them into the photo
+# Hero: particles swirl into a neon portrait, a scan line sweeps over it
 # ============================================================================
 
 
@@ -342,7 +342,7 @@ def build_hero(data: dict) -> str:
     version = f"v{data['generated'][:4]}.{data['generated'][5:7]}"
     doc = Doc(p, w, h, f"{NAME}, {ROLE}",
               f"Hi, I'm {NAME}, {ROLE} in {PLACE}. My portrait assembles from a swirl of glowing particles, a scan line "
-              "resolves the particles into my photo (mirrored aviator sunglasses, white jacket), and a glint crosses the lenses. "
+              "sweeps over the glowing particle portrait (mirrored aviator sunglasses), and a glint crosses the lenses. "
               "Behind me a faint neural network pulses with activations. A line types out what I work on: " + "; ".join(PHRASES)
               + f". {VALUE} Tags: " + ", ".join(CHIPS) + f". {data['commits']:,} commits, {data['repos_total']} repositories, "
               f"{data['pull_requests']} pull requests, on GitHub since {data['created'][:4]}. {DEGREE}, {SCHOOL}.")
@@ -408,13 +408,9 @@ def build_hero(data: dict) -> str:
         mid = (band + .5) / bands
         t_out = scan_in + mid * (scan_in_end - scan_in)
         t_back = scan_out + (1 - mid) * (scan_out_end - scan_out)
-        doc.css.append(f"@keyframes {p}b{band}{{0%,{at(t_out - .05)}{{opacity:1}}{at(t_out + .18)},{at(t_back - .18)}{{opacity:0}}"
-                       f"{at(t_back + .05)},100%{{opacity:1}}}}.{p}b{band}{{opacity:0;animation:{p}b{band} {cycle}s linear infinite}}")
         particles.append(f'<g class="{p}b{band}">{"".join(band_svg[band])}</g>')
     # the photo, revealed by a mask that grows downward and later shrinks back up
-    doc.defs.append(f'<mask id="{p}-pm" maskUnits="userSpaceOnUse" x="{sx}" y="{sy}" width="{sw}" height="{sh:.1f}">'
-                    f'<image href="data:image/png;base64,{mask}" x="{sx}" y="{sy}" width="{sw}" height="{sh:.1f}"/></mask>'
-                    f'<mask id="{p}-rv" maskUnits="userSpaceOnUse" x="{sx - 10}" y="0" width="{sw + 20}" height="{h}">'
+    doc.defs.append(f'<mask id="{p}-rv" maskUnits="userSpaceOnUse" x="{sx - 10}" y="0" width="{sw + 20}" height="{h}">'
                     f'<rect class="{p}-rv" x="{sx - 10}" y="{top}" width="{sw + 20}" height="{bottom - top}" fill="#fff"/>'
                     f'<rect x="{sx - 10}" y="0" width="{sw + 20}" height="{top}" fill="#fff" class="{p}-rvtop"/></mask>')
     doc.css.append(
@@ -454,8 +450,8 @@ def build_hero(data: dict) -> str:
              f'<circle cx="{lx:.0f}" cy="{ly - 8:.0f}" r="18" fill="url(#{p}-hot)"/></g>')
     doc.css.append(f"@keyframes {p}-flare{{0%,{at(6.4)}{{opacity:0}}{at(6.75)}{{opacity:1}}{at(7.3)},{at(12.4)}{{opacity:0}}"
                    f"{at(12.75)}{{opacity:1}}{at(13.3)},100%{{opacity:0}}}}.{p}-flare{{opacity:0;animation:{p}-flare {cycle}s ease-in-out infinite}}")
-    photo_layer = (f'<g mask="url(#{p}-rv)"><image href="data:image/jpeg;base64,{photo}" x="{sx}" y="{sy}" width="{sw}" '
-                   f'height="{sh:.1f}" mask="url(#{p}-pm)" preserveAspectRatio="none"/>{"".join(glints)}</g>')
+    # the neon particle portrait is the final look: the colour photo is never shown, only the lens glints ride on it
+    photo_layer = f'<g mask="url(#{p}-rv)">{"".join(glints)}</g>'
     # the scan line rides the edge of the reveal
     doc.defs.append(f'<linearGradient id="{p}-scan" x1="0" x2="1"><stop offset="0" stop-color="{TEAL}" stop-opacity="0"/>'
                     f'<stop offset=".2" stop-color="{TEAL}" stop-opacity=".9"/><stop offset=".5" stop-color="#fff"/>'

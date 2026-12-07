@@ -1,13 +1,13 @@
 {
-  "generated": "2026-12-06",
+  "generated": "2026-12-07",
   "user": "prabhanshu-aggarwal",
   "created": "2017-08-08",
   "followers": 0,
   "pull_requests": 20,
-  "repos_total": 27,
-  "repos_public": 13,
+  "repos_total": 28,
+  "repos_public": 14,
   "stars": 5,
-  "commits": 342,
+  "commits": 344,
   "first_day": "2025-12-14",
   "days": {
     "2026-03-16": 2,
@@ -50,7 +50,8 @@
     "2026-10-29": 2,
     "2026-10-31": 2,
     "2026-12-05": 1,
-    "2026-12-06": 1
+    "2026-12-06": 2,
+    "2026-12-07": 1
   },
   "languages": [
     [
@@ -67,7 +68,7 @@
     ],
     [
       "Python",
-      301233
+      365192
     ],
     [
       "HTML",
@@ -92,95 +93,116 @@
   ],
   "public_repos": [
     {
+      "name": "prabhanshu-aggarwal",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "url": "https://github.com/prabhanshu-aggarwal/prabhanshu-aggarwal",
+      "pushed": "2026-12-07"
+    },
+    {
       "name": "glyphroom",
       "language": "JavaScript",
       "stars": 1,
       "forks": 0,
-      "url": "https://github.com/prabhanshu-aggarwal/glyphroom"
+      "url": "https://github.com/prabhanshu-aggarwal/glyphroom",
+      "pushed": "2026-12-06"
     },
     {
       "name": "spicyindianflavours",
       "language": "JavaScript",
       "stars": 0,
       "forks": 0,
-      "url": "https://github.com/prabhanshu-aggarwal/spicyindianflavours"
+      "url": "https://github.com/prabhanshu-aggarwal/spicyindianflavours",
+      "pushed": "2025-08-02"
     },
     {
       "name": "prabhanshuaggarwal.github.io",
       "language": "JavaScript",
       "stars": 0,
       "forks": 0,
-      "url": "https://github.com/prabhanshu-aggarwal/prabhanshuaggarwal.github.io"
+      "url": "https://github.com/prabhanshu-aggarwal/prabhanshuaggarwal.github.io",
+      "pushed": "2025-07-23"
     },
     {
       "name": "Screen_Time_Monitor",
       "language": "",
       "stars": 0,
       "forks": 0,
-      "url": "https://github.com/prabhanshu-aggarwal/Screen_Time_Monitor"
+      "url": "https://github.com/prabhanshu-aggarwal/Screen_Time_Monitor",
+      "pushed": "2024-12-29"
     },
     {
       "name": "LeetCode",
       "language": "Python",
       "stars": 0,
       "forks": 0,
-      "url": "https://github.com/prabhanshu-aggarwal/LeetCode"
+      "url": "https://github.com/prabhanshu-aggarwal/LeetCode",
+      "pushed": "2024-05-28"
     },
     {
       "name": "chatty",
       "language": "",
       "stars": 0,
       "forks": 0,
-      "url": "https://github.com/prabhanshu-aggarwal/chatty"
+      "url": "https://github.com/prabhanshu-aggarwal/chatty",
+      "pushed": "2023-04-07"
     },
     {
       "name": "Certifications",
       "language": "",
       "stars": 1,
       "forks": 0,
-      "url": "https://github.com/prabhanshu-aggarwal/Certifications"
+      "url": "https://github.com/prabhanshu-aggarwal/Certifications",
+      "pushed": "2021-10-21"
     },
     {
       "name": "Orgzit",
       "language": "Python",
       "stars": 0,
       "forks": 0,
-      "url": "https://github.com/prabhanshu-aggarwal/Orgzit"
+      "url": "https://github.com/prabhanshu-aggarwal/Orgzit",
+      "pushed": "2021-03-15"
     },
     {
       "name": "Tests",
       "language": "",
       "stars": 0,
       "forks": 0,
-      "url": "https://github.com/prabhanshu-aggarwal/Tests"
+      "url": "https://github.com/prabhanshu-aggarwal/Tests",
+      "pushed": "2021-03-02"
     },
     {
       "name": "Data_Structure_and_Algo",
       "language": "Jupyter Notebook",
       "stars": 1,
       "forks": 0,
-      "url": "https://github.com/prabhanshu-aggarwal/Data_Structure_and_Algo"
+      "url": "https://github.com/prabhanshu-aggarwal/Data_Structure_and_Algo",
+      "pushed": "2020-10-07"
     },
     {
       "name": "Django",
       "language": "JavaScript",
       "stars": 0,
       "forks": 0,
-      "url": "https://github.com/prabhanshu-aggarwal/Django"
+      "url": "https://github.com/prabhanshu-aggarwal/Django",
+      "pushed": "2020-06-17"
     },
     {
       "name": "Automated_Dino_game",
       "language": "Python",
       "stars": 1,
       "forks": 0,
-      "url": "https://github.com/prabhanshu-aggarwal/Automated_Dino_game"
+      "url": "https://github.com/prabhanshu-aggarwal/Automated_Dino_game",
+      "pushed": "2020-05-31"
     },
     {
       "name": "OpenCV",
       "language": "Python",
       "stars": 1,
       "forks": 0,
-      "url": "https://github.com/prabhanshu-aggarwal/OpenCV"
+      "url": "https://github.com/prabhanshu-aggarwal/OpenCV",
+      "pushed": "2020-04-28"
     }
   ],
   "public_only": false
