@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-07",
+  "generated": "2026-12-08",
   "user": "prabhanshu-aggarwal",
   "created": "2017-08-08",
   "followers": 0,
@@ -42,19 +42,19 @@
   ],
   "public_repos": [
     {
-      "name": "github-profile-upgrade",
-      "language": "Python",
-      "stars": 0,
-      "forks": 0,
-      "url": "https://github.com/prabhanshu-aggarwal/github-profile-upgrade",
-      "pushed": "2026-12-07"
-    },
-    {
       "name": "prabhanshu-aggarwal",
       "language": "Python",
       "stars": 0,
       "forks": 0,
       "url": "https://github.com/prabhanshu-aggarwal/prabhanshu-aggarwal",
+      "pushed": "2026-12-07"
+    },
+    {
+      "name": "github-profile-upgrade",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "url": "https://github.com/prabhanshu-aggarwal/github-profile-upgrade",
       "pushed": "2026-12-07"
     },
     {
