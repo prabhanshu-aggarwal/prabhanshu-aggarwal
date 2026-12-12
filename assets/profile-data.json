@@ -1,18 +1,19 @@
 {
-  "generated": "2026-12-11",
+  "generated": "2026-12-12",
   "user": "prabhanshu-aggarwal",
   "created": "2017-08-08",
   "followers": 0,
   "pull_requests": 1,
-  "repos_total": 15,
-  "repos_public": 15,
+  "repos_total": 16,
+  "repos_public": 16,
   "stars": 6,
-  "commits": 145,
+  "commits": 146,
   "first_day": "2025-12-14",
   "days": {
     "2026-12-05": 1,
     "2026-12-06": 2,
-    "2026-12-07": 5
+    "2026-12-07": 5,
+    "2026-12-12": 1
   },
   "languages": [
     [
@@ -25,7 +26,7 @@
     ],
     [
       "CSS",
-      164469
+      171374
     ],
     [
       "Jupyter Notebook",
@@ -33,7 +34,11 @@
     ],
     [
       "HTML",
-      95082
+      96824
+    ],
+    [
+      "TypeScript",
+      41208
     ],
     [
       "Shell",
@@ -42,12 +47,20 @@
   ],
   "public_repos": [
     {
+      "name": "sand-name",
+      "language": "TypeScript",
+      "stars": 0,
+      "forks": 0,
+      "url": "https://github.com/prabhanshu-aggarwal/sand-name",
+      "pushed": "2026-12-12"
+    },
+    {
       "name": "prabhanshu-aggarwal",
       "language": "Python",
       "stars": 0,
       "forks": 0,
       "url": "https://github.com/prabhanshu-aggarwal/prabhanshu-aggarwal",
-      "pushed": "2026-12-10"
+      "pushed": "2026-12-11"
     },
     {
       "name": "github-profile-upgrade",
