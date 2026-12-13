@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-12",
+  "generated": "2026-12-13",
   "user": "prabhanshu-aggarwal",
   "created": "2017-08-08",
   "followers": 0,
@@ -8,7 +8,7 @@
   "repos_public": 16,
   "stars": 6,
   "commits": 146,
-  "first_day": "2025-12-14",
+  "first_day": "2025-12-21",
   "days": {
     "2026-12-05": 1,
     "2026-12-06": 2,
@@ -47,20 +47,20 @@
   ],
   "public_repos": [
     {
+      "name": "prabhanshu-aggarwal",
+      "language": "Python",
+      "stars": 0,
+      "forks": 0,
+      "url": "https://github.com/prabhanshu-aggarwal/prabhanshu-aggarwal",
+      "pushed": "2026-12-12"
+    },
+    {
       "name": "sand-name",
       "language": "TypeScript",
       "stars": 0,
       "forks": 0,
       "url": "https://github.com/prabhanshu-aggarwal/sand-name",
       "pushed": "2026-12-12"
-    },
-    {
-      "name": "prabhanshu-aggarwal",
-      "language": "Python",
-      "stars": 0,
-      "forks": 0,
-      "url": "https://github.com/prabhanshu-aggarwal/prabhanshu-aggarwal",
-      "pushed": "2026-12-11"
     },
     {
       "name": "github-profile-upgrade",
